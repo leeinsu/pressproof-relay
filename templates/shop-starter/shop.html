@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Print desk</title
+  ><link rel="stylesheet" href="/style.css" /><link rel="icon" href="data:," />
+  <header>
+    <b><i>▰</i> Print desk</b><span>DEMO SHOP</span>
+  </header>
+  <main>
+    <small>QUOTE ASSISTANT</small>
+    <h1></h1>
+    <p id="terms"></p>
+    <section>
+      <h2>Check a paperback quote</h2>
+      <p>A5 · Perfect binding · Matte 128 gsm · RGB · 3 mm bleed · Japan</p>
+      <form>
+        <div class="grid">
+          <label
+            >Pages<input
+              id="pages"
+              type="number"
+              min="4"
+              max="2000"
+              required
+              value="240"
+          /></label>
+          <label
+            >Copies<input
+              id="copies"
+              type="number"
+              min="1"
+              max="100000"
+              required
+              value="100"
+          /></label>
+          <label
+            >Delivery deadline (JST)<input
+              id="deadline"
+              type="date"
+              required
+          /></label>
+        </div>
+        <button>Calculate quote</button>
+      </form>
+      <pre hidden></pre>
+    </section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</html>

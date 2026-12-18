@@ -1,0 +1,49 @@
+{
+  "metadata": {
+    "description": "Calculate a print quote from the compact request."
+  },
+  "llm_config": {
+    "model_name": "print-router"
+  },
+  "tools": [
+    {
+      "name": "quote_assistant",
+      "instructions": "Calculate a print quote from the compact request.",
+      "function": {
+        "description": "Calculate a print quote from the compact request.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "tools": [
+        "website_read_quote"
+      ]
+    },
+    {
+      "name": "website_read_quote",
+      "toolbox": "website_read_quote",
+      "function": {
+        "description": "Calculate a print quote from the compact request.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      }
+    }
+  ]
+}

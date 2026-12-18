@@ -1,0 +1,18 @@
+node_modules/
+.venv/
+__pycache__/
+.env*
+*.key
+*.pem
+*.crt
+
+# Local development and test output
+.local/
+.wrangler/
+.DS_Store
+dist/
+coverage/
+*.log
+*.zip
+/docs/conformance-*.txt
+/docs/*-partner-check.txt

@@ -1,0 +1,166 @@
+{
+  "$id": "https://termsift.example/schemas/guard-verdict/1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "pass"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "normalizedQuote": {
+            "$ref": "https://termsift.example/schemas/quote-envelope/1.json",
+            "properties": {
+              "status": {
+                "const": "eligible"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "not": {
+                "properties": {
+                  "status": {
+                    "const": "fail"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "blocked"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "normalizedQuote": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ],
+  "description": "Deterministic verdict over an untrusted peer-agent response. The guard never upgrades a blocked response because model text sounds reassuring.",
+  "properties": {
+    "adapter": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9-]{1,63}$",
+          "type": "string"
+        },
+        "mappedFields": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "unmappedFields": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "mappedFields",
+        "unmappedFields"
+      ],
+      "type": "object"
+    },
+    "checks": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "id": {
+            "pattern": "^[A-Z][A-Z0-9_]{2,63}$",
+            "type": "string"
+          },
+          "message": {
+            "maxLength": 500,
+            "minLength": 1,
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "warning",
+              "fail",
+              "not_observable"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "message"
+        ],
+        "type": "object"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "type": "array"
+    },
+    "normalizedQuote": {
+      "description": "A quote-envelope v1 object after adapter normalization, or null when no trustworthy quote remains.",
+      "anyOf": [
+        {
+          "$ref": "https://termsift.example/schemas/quote-envelope/1.json"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "schemaVersion": {
+      "const": "agent-policy-guard.verdict/1"
+    },
+    "status": {
+      "enum": [
+        "pass",
+        "needs_review",
+        "blocked"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "status",
+    "checks",
+    "normalizedQuote"
+  ],
+  "title": "Agent Policy Guard Verdict v1",
+  "type": "object"
+}

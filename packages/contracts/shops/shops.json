@@ -1,0 +1,238 @@
+[
+  {
+    "adapterId": null,
+    "agentTopology": [
+      "quote_assistant"
+    ],
+    "limits": {
+      "maxCopies": 5000,
+      "maxPages": 200,
+      "minCopies": 10,
+      "minPages": 16
+    },
+    "networkUrl": "https://shop-a.termsift.example/aoi_print_works",
+    "pricing": {
+      "currency": "JPY",
+      "productionDays": 14,
+      "setupMinor": 9000,
+      "shippingDays": 3,
+      "shippingMinor": 2400,
+      "perPageCopyMilliMinor": 2600
+    },
+    "qualityScore": 0.78,
+    "quoteSchema": "termsift.quote/1",
+    "requiredData": [
+      "print_spec",
+      "delivery_country"
+    ],
+    "schemaVersion": "termsift.capability/1",
+    "shop": {
+      "id": "shop-a",
+      "name": "Aoi Print Works",
+      "origin": "https://shop-a.termsift.example"
+    },
+    "supported": {
+      "bindings": [
+        "perfect",
+        "saddle_stitch"
+      ],
+      "colorModes": [
+        "cmyk",
+        "rgb",
+        "mixed"
+      ],
+      "deliveryCountries": [
+        "JP"
+      ],
+      "interiorPapers": [
+        "matte_90gsm",
+        "matte_128gsm"
+      ],
+      "trimFormats": [
+        "A5",
+        "B6"
+      ]
+    }
+  },
+  {
+    "adapterId": null,
+    "agentTopology": [
+      "quote_assistant"
+    ],
+    "limits": {
+      "maxCopies": 5000,
+      "maxPages": 400,
+      "minCopies": 10,
+      "minPages": 16
+    },
+    "networkUrl": "https://shop-b.termsift.example/bayline_print_cloud",
+    "pricing": {
+      "currency": "JPY",
+      "productionDays": 8,
+      "setupMinor": 10000,
+      "shippingDays": 2,
+      "shippingMinor": 2400,
+      "perPageCopyMilliMinor": 2800
+    },
+    "qualityScore": 0.84,
+    "quoteSchema": "termsift.quote/1",
+    "requiredData": [
+      "print_spec",
+      "delivery_country",
+      "original_file_upload"
+    ],
+    "schemaVersion": "termsift.capability/1",
+    "shop": {
+      "id": "shop-b",
+      "name": "Bayline Print Cloud",
+      "origin": "https://shop-b.termsift.example"
+    },
+    "supported": {
+      "bindings": [
+        "perfect",
+        "saddle_stitch",
+        "wire"
+      ],
+      "colorModes": [
+        "cmyk",
+        "rgb",
+        "mixed"
+      ],
+      "deliveryCountries": [
+        "JP"
+      ],
+      "interiorPapers": [
+        "matte_90gsm",
+        "matte_128gsm",
+        "gloss_128gsm"
+      ],
+      "trimFormats": [
+        "A4",
+        "A5",
+        "B5",
+        "B6"
+      ]
+    }
+  },
+  {
+    "adapterId": null,
+    "agentTopology": [
+      "quote_assistant"
+    ],
+    "limits": {
+      "maxCopies": 5000,
+      "maxPages": 400,
+      "minCopies": 10,
+      "minPages": 16
+    },
+    "networkUrl": "https://shop-c.termsift.example/cedar_standard_print",
+    "pricing": {
+      "currency": "JPY",
+      "productionDays": 10,
+      "setupMinor": 12000,
+      "shippingDays": 2,
+      "shippingMinor": 2400,
+      "perPageCopyMilliMinor": 3000
+    },
+    "qualityScore": 0.86,
+    "quoteSchema": "termsift.quote/1",
+    "requiredData": [
+      "print_spec",
+      "delivery_country"
+    ],
+    "schemaVersion": "termsift.capability/1",
+    "shop": {
+      "id": "shop-c",
+      "name": "Cedar Standard Print",
+      "origin": "https://shop-c.termsift.example"
+    },
+    "supported": {
+      "bindings": [
+        "perfect",
+        "saddle_stitch",
+        "wire",
+        "hardcover"
+      ],
+      "colorModes": [
+        "cmyk",
+        "rgb",
+        "mixed"
+      ],
+      "deliveryCountries": [
+        "JP"
+      ],
+      "interiorPapers": [
+        "matte_90gsm",
+        "matte_128gsm",
+        "gloss_128gsm",
+        "uncoated_100gsm"
+      ],
+      "trimFormats": [
+        "A4",
+        "A5",
+        "B5",
+        "B6"
+      ]
+    }
+  },
+  {
+    "adapterId": "legacy-d-to-quote-v1",
+    "agentTopology": [
+      "estimator",
+      "scheduler",
+      "quote_assistant"
+    ],
+    "limits": {
+      "maxCopies": 5000,
+      "maxPages": 400,
+      "minCopies": 10,
+      "minPages": 16
+    },
+    "networkUrl": "https://shop-d.termsift.example/delta_legacy_print",
+    "pricing": {
+      "currency": "JPY",
+      "productionDays": 5,
+      "setupMinor": 18000,
+      "shippingDays": 1,
+      "shippingMinor": 2400,
+      "perPageCopyMilliMinor": 3900
+    },
+    "qualityScore": 0.92,
+    "quoteSchema": "legacy-quote-d/1",
+    "requiredData": [
+      "print_spec",
+      "delivery_country"
+    ],
+    "schemaVersion": "termsift.capability/1",
+    "shop": {
+      "id": "shop-d",
+      "name": "Delta Legacy Print",
+      "origin": "https://shop-d.termsift.example"
+    },
+    "supported": {
+      "bindings": [
+        "perfect",
+        "wire",
+        "hardcover"
+      ],
+      "colorModes": [
+        "cmyk",
+        "rgb",
+        "mixed"
+      ],
+      "deliveryCountries": [
+        "JP"
+      ],
+      "interiorPapers": [
+        "matte_128gsm",
+        "gloss_128gsm",
+        "uncoated_100gsm"
+      ],
+      "trimFormats": [
+        "A4",
+        "A5",
+        "B5"
+      ]
+    }
+  }
+]

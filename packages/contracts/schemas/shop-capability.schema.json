@@ -1,0 +1,243 @@
+{
+  "$id": "https://termsift.example/schemas/shop-capability/1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "adapterId": {
+      "pattern": "^[a-z][a-z0-9-]{1,63}$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "agentTopology": {
+      "items": {
+        "pattern": "^[a-z][a-z0-9_]{1,63}$",
+        "type": "string"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "type": "array"
+    },
+    "limits": {
+      "additionalProperties": false,
+      "properties": {
+        "maxCopies": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "maxPages": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "minCopies": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "minPages": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "minPages",
+        "maxPages",
+        "minCopies",
+        "maxCopies"
+      ],
+      "type": "object"
+    },
+    "networkUrl": {
+      "format": "uri",
+      "type": "string"
+    },
+    "pricing": {
+      "additionalProperties": false,
+      "properties": {
+        "currency": {
+          "pattern": "^[A-Z]{3}$",
+          "type": "string"
+        },
+        "productionDays": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "setupMinor": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "shippingDays": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "shippingMinor": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "perPageCopyMilliMinor": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Price per page-copy in thousandths of one minor unit. Printing cost uses integer arithmetic and one half-up rounding step."
+        }
+      },
+      "required": [
+        "currency",
+        "setupMinor",
+        "perPageCopyMilliMinor",
+        "shippingMinor",
+        "productionDays",
+        "shippingDays"
+      ],
+      "type": "object"
+    },
+    "qualityScore": {
+      "description": "Demo-only normalized quality signal. A production deployment must publish how this score is derived.",
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "quoteSchema": {
+      "maxLength": 100,
+      "minLength": 1,
+      "type": "string"
+    },
+    "requiredData": {
+      "items": {
+        "enum": [
+          "print_spec",
+          "delivery_country",
+          "delivery_address",
+          "contact_email",
+          "original_file_upload",
+          "payment_card",
+          "government_id"
+        ],
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "schemaVersion": {
+      "const": "termsift.capability/1"
+    },
+    "shop": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9-]{1,63}$",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 100,
+          "minLength": 1,
+          "type": "string"
+        },
+        "origin": {
+          "format": "uri",
+          "pattern": "^https://[^/]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "origin"
+      ],
+      "type": "object"
+    },
+    "supported": {
+      "additionalProperties": false,
+      "properties": {
+        "bindings": {
+          "items": {
+            "enum": [
+              "perfect",
+              "saddle_stitch",
+              "wire",
+              "hardcover"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "colorModes": {
+          "items": {
+            "enum": [
+              "cmyk",
+              "rgb",
+              "mixed",
+              "unknown"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "deliveryCountries": {
+          "items": {
+            "pattern": "^[A-Z]{2}$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "interiorPapers": {
+          "items": {
+            "enum": [
+              "matte_90gsm",
+              "matte_128gsm",
+              "gloss_128gsm",
+              "uncoated_100gsm"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "trimFormats": {
+          "items": {
+            "enum": [
+              "A4",
+              "A5",
+              "B5",
+              "B6",
+              "custom"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "trimFormats",
+        "bindings",
+        "interiorPapers",
+        "colorModes",
+        "deliveryCountries"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "shop",
+    "networkUrl",
+    "agentTopology",
+    "limits",
+    "supported",
+    "requiredData",
+    "quoteSchema",
+    "adapterId",
+    "pricing",
+    "qualityScore"
+  ],
+  "title": "TermSift Shop Capability v1",
+  "type": "object"
+}

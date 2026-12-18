@@ -1,0 +1,59 @@
+{
+  "delivery": {
+    "country": "JP",
+    "deadline": "2027-01-20"
+  },
+  "job": {
+    "binding": "perfect",
+    "bleedRequiredMm": 3,
+    "colorMode": "rgb",
+    "copies": 100,
+    "interiorPaper": "matte_128gsm",
+    "pages": 240,
+    "trim": {
+      "format": "A5",
+      "heightMm": 210,
+      "widthMm": 148
+    }
+  },
+  "preferences": {
+    "weights": {
+      "price": 0.55,
+      "quality": 0.15,
+      "turnaround": 0.3
+    }
+  },
+  "preflight": {
+    "bleedDeclaredMm": 0,
+    "findings": [
+      {
+        "code": "BLEED_MISSING",
+        "message": "No bleed box was declared; page size matches trim size.",
+        "pages": [
+          1,
+          240
+        ],
+        "severity": "warning"
+      },
+      {
+        "code": "LOW_EFFECTIVE_DPI",
+        "message": "Minimum sampled effective image resolution is 212 DPI.",
+        "pages": [
+          37
+        ],
+        "severity": "warning"
+      }
+    ],
+    "minEffectiveDpi": 212,
+    "status": "warning",
+    "totalPages": 240,
+    "geometryCheckedPages": 240,
+    "imageCheckedPages": 60
+  },
+  "privacy": {
+    "artworkIncluded": false,
+    "fileHashIncluded": false,
+    "filenameIncluded": false
+  },
+  "schemaVersion": "termsift.print-spec/1"
+}

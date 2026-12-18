@@ -1,0 +1,274 @@
+{
+  "$id": "https://termsift.example/schemas/print-spec/1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Minimized print-job specification derived locally from artwork. The artwork, filename, and file hash are never included.",
+  "properties": {
+    "delivery": {
+      "additionalProperties": false,
+      "properties": {
+        "country": {
+          "pattern": "^[A-Z]{2}$",
+          "type": "string"
+        },
+        "deadline": {
+          "format": "date",
+          "type": "string"
+        }
+      },
+      "required": [
+        "country",
+        "deadline"
+      ],
+      "type": "object"
+    },
+    "job": {
+      "additionalProperties": false,
+      "properties": {
+        "binding": {
+          "enum": [
+            "perfect",
+            "saddle_stitch",
+            "wire",
+            "hardcover"
+          ],
+          "type": "string"
+        },
+        "bleedRequiredMm": {
+          "maximum": 10,
+          "minimum": 0,
+          "type": "number"
+        },
+        "colorMode": {
+          "enum": [
+            "cmyk",
+            "rgb",
+            "mixed",
+            "unknown"
+          ],
+          "type": "string"
+        },
+        "copies": {
+          "maximum": 100000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "interiorPaper": {
+          "enum": [
+            "matte_90gsm",
+            "matte_128gsm",
+            "gloss_128gsm",
+            "uncoated_100gsm"
+          ],
+          "type": "string"
+        },
+        "pages": {
+          "maximum": 2000,
+          "minimum": 4,
+          "type": "integer"
+        },
+        "trim": {
+          "additionalProperties": false,
+          "properties": {
+            "format": {
+              "enum": [
+                "A4",
+                "A5",
+                "B5",
+                "B6",
+                "custom"
+              ],
+              "type": "string"
+            },
+            "heightMm": {
+              "exclusiveMinimum": 0,
+              "maximum": 1000,
+              "type": "number"
+            },
+            "widthMm": {
+              "exclusiveMinimum": 0,
+              "maximum": 1000,
+              "type": "number"
+            }
+          },
+          "required": [
+            "format",
+            "widthMm",
+            "heightMm"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "trim",
+        "pages",
+        "copies",
+        "binding",
+        "interiorPaper",
+        "colorMode",
+        "bleedRequiredMm"
+      ],
+      "type": "object"
+    },
+    "preferences": {
+      "additionalProperties": false,
+      "properties": {
+        "weights": {
+          "additionalProperties": false,
+          "description": "Each weight is 0..1. The three weights must sum to 1; this cross-field rule is enforced by agent-policy-guard.",
+          "properties": {
+            "price": {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            "quality": {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            "turnaround": {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "required": [
+            "price",
+            "turnaround",
+            "quality"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "weights"
+      ],
+      "type": "object"
+    },
+    "preflight": {
+      "additionalProperties": false,
+      "properties": {
+        "bleedDeclaredMm": {
+          "minimum": 0,
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "findings": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "pattern": "^[A-Z][A-Z0-9_]{2,63}$",
+                "type": "string"
+              },
+              "message": {
+                "maxLength": 300,
+                "minLength": 1,
+                "type": "string"
+              },
+              "pages": {
+                "items": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "maxItems": 100,
+                "type": "array"
+              },
+              "severity": {
+                "enum": [
+                  "info",
+                  "warning",
+                  "error"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "severity",
+              "message"
+            ],
+            "type": "object"
+          },
+          "maxItems": 50,
+          "type": "array"
+        },
+        "minEffectiveDpi": {
+          "minimum": 0,
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "warning",
+            "not_observable"
+          ],
+          "type": "string"
+        },
+        "totalPages": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "geometryCheckedPages": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Pages whose page boxes and geometry were inspected."
+        },
+        "imageCheckedPages": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Pages whose placed raster images were inspected for effective DPI and color space."
+        }
+      },
+      "required": [
+        "status",
+        "geometryCheckedPages",
+        "imageCheckedPages",
+        "totalPages",
+        "bleedDeclaredMm",
+        "minEffectiveDpi",
+        "findings"
+      ],
+      "type": "object"
+    },
+    "privacy": {
+      "additionalProperties": false,
+      "properties": {
+        "artworkIncluded": {
+          "const": false
+        },
+        "fileHashIncluded": {
+          "const": false
+        },
+        "filenameIncluded": {
+          "const": false
+        }
+      },
+      "required": [
+        "artworkIncluded",
+        "filenameIncluded",
+        "fileHashIncluded"
+      ],
+      "type": "object"
+    },
+    "schemaVersion": {
+      "const": "termsift.print-spec/1"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "job",
+    "preflight",
+    "delivery",
+    "privacy",
+    "preferences"
+  ],
+  "title": "TermSift Print Spec v1",
+  "type": "object"
+}

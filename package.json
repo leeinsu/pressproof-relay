@@ -1,0 +1,15 @@
+{
+  "name": "termsift-community",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "node templates/shop-starter/server.js",
+    "test": "node --test packages/agent-policy-guard/test.js packages/agent-policy-guard/tiers.test.js templates/shop-starter/test.js templates/shop-starter/pages.test.js",
+    "pages": "node templates/shop-starter/pages.js"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
+  }
+}

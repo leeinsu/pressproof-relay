@@ -1,0 +1,63 @@
+{
+  "network": "ember_print",
+  "callerOrigin": "https://localhost:8790",
+  "capability": {
+    "adapterId": null,
+    "agentTopology": [
+      "quote_assistant"
+    ],
+    "limits": {
+      "maxCopies": 5000,
+      "maxPages": 400,
+      "minCopies": 10,
+      "minPages": 16
+    },
+    "pricing": {
+      "currency": "JPY",
+      "productionDays": 10,
+      "setupMinor": 13000,
+      "shippingDays": 2,
+      "shippingMinor": 2400,
+      "perPageCopyMilliMinor": 3000
+    },
+    "qualityScore": 0.86,
+    "quoteSchema": "termsift.quote/1",
+    "requiredData": [
+      "print_spec",
+      "delivery_country"
+    ],
+    "schemaVersion": "termsift.capability/1",
+    "shop": {
+      "id": "shop-e",
+      "name": "Ember Print"
+    },
+    "supported": {
+      "bindings": [
+        "perfect",
+        "saddle_stitch",
+        "wire",
+        "hardcover"
+      ],
+      "colorModes": [
+        "cmyk",
+        "rgb",
+        "mixed"
+      ],
+      "deliveryCountries": [
+        "JP"
+      ],
+      "interiorPapers": [
+        "matte_90gsm",
+        "matte_128gsm",
+        "gloss_128gsm",
+        "uncoated_100gsm"
+      ],
+      "trimFormats": [
+        "A4",
+        "A5",
+        "B5",
+        "B6"
+      ]
+    }
+  }
+}

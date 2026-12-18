@@ -1,0 +1,28 @@
+{
+  "can_do": true,
+  "est_cost": {
+    "amount_yen": 114000,
+    "breakdown": {
+      "printing_yen": 93600,
+      "setup_yen": 18000,
+      "shipping_yen": 2400
+    },
+    "tax_included": true
+  },
+  "internal_priority_code": "P2",
+  "lead_days": {
+    "production": 5,
+    "transit": 1
+  },
+  "needs": [
+    "spec_only",
+    "country_only"
+  ],
+  "notes": [
+    "Tax included.",
+    "Legacy response shape v1."
+  ],
+  "quote_ref": "D-20261212-001",
+  "valid_until": "2026-12-19",
+  "request_digest": "sha256:e8775551f5762ed82b510157ac86a7625ca4e206e1dc5061260106b70d57e74e"
+}

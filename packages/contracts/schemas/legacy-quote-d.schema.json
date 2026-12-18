@@ -1,0 +1,116 @@
+{
+  "$id": "https://termsift.example/schemas/legacy-quote-d/1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": true,
+  "description": "Deliberately non-standard response shape used to prove adapter normalization. Unknown fields are preserved in the inspector and reported as unmapped.",
+  "properties": {
+    "can_do": {
+      "type": "boolean"
+    },
+    "est_cost": {
+      "additionalProperties": false,
+      "properties": {
+        "amount_yen": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "breakdown": {
+          "additionalProperties": false,
+          "properties": {
+            "printing_yen": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "setup_yen": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "shipping_yen": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "setup_yen",
+            "printing_yen",
+            "shipping_yen"
+          ],
+          "type": "object"
+        },
+        "tax_included": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "amount_yen",
+        "tax_included",
+        "breakdown"
+      ],
+      "type": "object"
+    },
+    "lead_days": {
+      "additionalProperties": false,
+      "properties": {
+        "production": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "transit": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "production",
+        "transit"
+      ],
+      "type": "object"
+    },
+    "needs": {
+      "items": {
+        "enum": [
+          "spec_only",
+          "country_only",
+          "artwork_upload",
+          "card_payment",
+          "id_document"
+        ],
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "notes": {
+      "items": {
+        "maxLength": 300,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "quote_ref": {
+      "maxLength": 100,
+      "minLength": 3,
+      "type": "string"
+    },
+    "valid_until": {
+      "format": "date",
+      "type": "string"
+    },
+    "request_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "Digest of the compact request text received by Shop D."
+    }
+  },
+  "required": [
+    "can_do",
+    "est_cost",
+    "lead_days",
+    "needs",
+    "quote_ref",
+    "request_digest",
+    "valid_until"
+  ],
+  "title": "Legacy Shop D Quote v1",
+  "type": "object"
+}
